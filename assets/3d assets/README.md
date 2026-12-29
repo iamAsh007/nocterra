@@ -2,6 +2,32 @@
 
 Open [ALL_3DASSETS.blend](ALL_3DASSETS.blend) in Blender 5.3 to browse the props at their real sizes in metres. The master contains editable copies arranged for viewing. Each individual source is at the origin with its pivot on the bottom plane. Textures are packed into each file.
 
+## Batch 03 · Village furniture
+
+![Fifteen village furnishings](Batch03.png)
+
+Models are shown at individual scales. The files use real-world dimensions. Use the Modeling workspace for a view of the new furniture. The wardrobe, folding screen and drawer fronts are static. Books are painted onto shelf inserts.
+
+| ID | Prop | Width × depth × height in mm | Triangles | Source | Export |
+| --- | --- | --- | ---: | --- | --- |
+| B052 | Dining Table | 1580.0 × 848.0 × 759.0 | 420 | [Blender](blend/B052_Dining_Table.blend) | [GLB](glb/B052_Dining_Table.glb) |
+| B053 | Sideboard | 1480.0 × 585.5 × 819.0 | 468 | [Blender](blend/B053_Sideboard.blend) | [GLB](glb/B053_Sideboard.glb) |
+| B054 | Worn Single Bed | 1989.0 × 915.0 × 907.0 | 460 | [Blender](blend/B054_Worn_Single_Bed.blend) | [GLB](glb/B054_Worn_Single_Bed.glb) |
+| B055 | Bedside Drawer | 540.0 × 517.0 × 586.0 | 444 | [Blender](blend/B055_Bedside_Drawer.blend) | [GLB](glb/B055_Bedside_Drawer.glb) |
+| B056 | Coat Stand | 493.8 × 494.8 × 1712.0 | 474 | [Blender](blend/B056_Coat_Stand.blend) | [GLB](glb/B056_Coat_Stand.glb) |
+| B057 | Wooden Bookcase | 1004.0 × 402.0 × 1875.0 | 408 | [Blender](blend/B057_Wooden_Bookcase.blend) | [GLB](glb/B057_Wooden_Bookcase.glb) |
+| B058 | Pantry Shelf | 844.0 × 315.5 × 1248.0 | 468 | [Blender](blend/B058_Pantry_Shelf.blend) | [GLB](glb/B058_Pantry_Shelf.glb) |
+| B060 | Double Wardrobe Hide | 1347.0 × 740.0 × 2043.0 | 472 | [Blender](blend/B060_Double_Wardrobe_Hide.blend) | [GLB](glb/B060_Double_Wardrobe_Hide.glb) |
+| B061 | Kitchen Sink | 1140.0 × 644.0 × 1127.3 | 484 | [Blender](blend/B061_Kitchen_Sink.blend) | [GLB](glb/B061_Kitchen_Sink.glb) |
+| B064 | Curtain and Rod | 2082.0 × 70.0 × 2124.0 | 460 | [Blender](blend/B064_Curtain_and_Rod.blend) | [GLB](glb/B064_Curtain_and_Rod.glb) |
+| B077 | Dust Rug | 2316.0 × 1440.0 × 18.0 | 492 | [Blender](blend/B077_Dust_Rug.blend) | [GLB](glb/B077_Dust_Rug.glb) |
+| B079 | Public Bench | 1795.0 × 595.6 × 870.0 | 500 | [Blender](blend/B079_Public_Bench.blend) | [GLB](glb/B079_Public_Bench.glb) |
+| B081 | Reusable Hiding Screen | 1737.1 × 344.0 × 1847.0 | 420 | [Blender](blend/B081_Reusable_Hiding_Screen.blend) | [GLB](glb/B081_Reusable_Hiding_Screen.glb) |
+| B082 | Clinic Cot | 1974.0 × 834.0 × 906.0 | 476 | [Blender](blend/B082_Clinic_Cot.blend) | [GLB](glb/B082_Clinic_Cot.glb) |
+| B089 | Pew Bay | 2039.0 × 665.0 × 986.0 | 488 | [Blender](blend/B089_Pew_Bay.blend) | [GLB](glb/B089_Pew_Bay.glb) |
+
+Batch 03 totals **6,934 triangles**. All fifteen models imported into Godot 4.5 in isolation. Collision shapes, authored 200 and 80 triangle LODs and mobile profiling are pending.
+
 ## Batch 02 · Ravenmoor interiors
 
 ![Fifteen interior props](Batch02.png)
@@ -49,8 +75,8 @@ The preview scales each object independently for legibility. Dimensions below ar
 
 ## Production notes
 
-- The 25 static models total **9,286 triangles**. Batch 01 accounts for 2,636. Each has one mesh, one material, a UV map and two embedded 512 × 512 textures. Base colour is sRGB. The second map uses green for roughness and blue for metallic. Small surfaces intentionally share UV swatches.
+- The 40 static models total **16,220 triangles**. Each has one mesh, one material, a UV map and two embedded 512 × 512 textures. Base colour is sRGB. The second map uses green for roughness and blue for metallic. Small surfaces intentionally share UV swatches.
 - Original geometry, illustrated labels and procedurally textured surfaces were created for Nocterra. The lettering is baked into the artwork. No external models, texture packs or font files are included.
-- Godot 4.5 imported all 25 files across two batches in isolation. Checks covered bounds, ground pivots, triangle counts, UVs, material surfaces and texture sizes. Mobile frame pacing, additional LODs, interactions, animation and final art approval remain open.
+- Godot 4.5 imported all 40 files across three batches in isolation. Checks covered bounds, ground pivots, triangle counts, UVs, material surfaces and texture sizes. Mobile frame pacing, additional LODs, interactions, animation and final art approval remain open.
 - The library is excluded from automatic Godot scanning to prevent duplicate imports. Copy the required GLB into a runtime folder outside this library when integrating it.
 - To revise a prop, edit the individual Blender source, re-export its matching GLB and replace that prop in the master. The copies are independent. Preserve previous collections when adding new batches.
