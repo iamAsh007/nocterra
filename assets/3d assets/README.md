@@ -2,6 +2,45 @@
 
 Open [ALL_3DASSETS.blend](ALL_3DASSETS.blend) in Blender 5.3 to browse the props at their real sizes in metres. The master contains editable copies arranged for viewing. Each individual source is at the origin with its pivot on the bottom plane. Textures are packed into each file.
 
+## Batch 04 · Fieldcraft and tools
+
+![Fifteen small field items](Batch04.png)
+
+Each model is scaled independently for this preview. The herb, flower and crystals use closed opaque surfaces. The memory shard is a crafting item. Gameplay effects, sockets and attachment states are separate tasks.
+
+| ID | Prop | Width × depth × height in mm | Triangles | Source | Mobile export |
+| --- | --- | --- | ---: | --- | --- |
+| I009 | Medicinal Herb | 121.9 × 109.6 × 158.6 | 264 | [Blender](blend/I009_Medicinal_Herb.blend) | [GLB](glb/I009_Medicinal_Herb.glb) |
+| I010 | Night Flower | 112.0 × 112.0 × 123.0 | 262 | [Blender](blend/I010_Night_Flower.blend) | [GLB](glb/I010_Night_Flower.glb) |
+| I011 | Loose Memory Shard | 53.7 × 29.1 × 117.0 | 68 | [Blender](blend/I011_Loose_Memory_Shard.blend) | [GLB](glb/I011_Loose_Memory_Shard.glb) |
+| I012 | Clear Crystal | 88.6 × 80.0 × 104.0 | 220 | [Blender](blend/I012_Clear_Crystal.blend) | [GLB](glb/I012_Clear_Crystal.glb) |
+| I013 | Ore Piece | 122.0 × 100.0 × 82.6 | 276 | [Blender](blend/I013_Ore_Piece.blend) | [GLB](glb/I013_Ore_Piece.glb) |
+| I015 | Spare Component | 30.4 × 32.0 × 68.0 | 244 | [Blender](blend/I015_Spare_Component.blend) | [GLB](glb/I015_Spare_Component.glb) |
+| I016 | Herbal Medicine | 53.3 × 56.0 × 119.0 | 264 | [Blender](blend/I016_Herbal_Medicine.blend) | [GLB](glb/I016_Herbal_Medicine.glb) |
+| I017 | Energy Meal | 94.0 × 94.0 × 93.0 | 292 | [Blender](blend/I017_Energy_Meal.blend) | [GLB](glb/I017_Energy_Meal.glb) |
+| I018 | Lantern Lining | 82.0 × 82.0 × 102.0 | 288 | [Blender](blend/I018_Lantern_Lining.blend) | [GLB](glb/I018_Lantern_Lining.glb) |
+| I019 | Memory Charm | 70.2 × 13.0 × 119.2 | 244 | [Blender](blend/I019_Memory_Charm.blend) | [GLB](glb/I019_Memory_Charm.glb) |
+| I020 | Pack Extension | 250.0 × 147.0 × 188.0 | 272 | [Blender](blend/I020_Pack_Extension.blend) | [GLB](glb/I020_Pack_Extension.glb) |
+| I021 | Reality Beacon | 138.0 × 138.0 × 138.0 | 264 | [Blender](blend/I021_Reality_Beacon.blend) | [GLB](glb/I021_Reality_Beacon.glb) |
+| I023 | Explorer Map Roll | 65.8 × 72.0 × 273.0 | 240 | [Blender](blend/I023_Explorer_Map_Roll.blend) | [GLB](glb/I023_Explorer_Map_Roll.glb) |
+| I024 | Research Pencil | 8.0 × 9.2 × 170.0 | 128 | [Blender](blend/I024_Research_Pencil.blend) | [GLB](glb/I024_Research_Pencil.glb) |
+| I025 | Engineer Wrench | 62.2 × 18.0 × 212.0 | 288 | [Blender](blend/I025_Engineer_Wrench.blend) | [GLB](glb/I025_Engineer_Wrench.glb) |
+
+Batch 04 totals **3,614 triangles** with a 300-triangle cap per item.
+
+## Mobile exports
+
+All four batches now use optimized, self-contained GLBs. See [per-model measurements](MOBILE_BUDGET.csv). Batches 01–03 were repacked without changing vertex, index or UV data. Full-resolution sources remain packed in Blender. Use fresh full-size exports for any future repacking.
+
+| All 55 props together | Full exports | Mobile exports |
+| --- | ---: | ---: |
+| GLB files, decimal MB | 24.23 | 8.62 |
+| Godot renderer texture memory, MiB | 186.47 | 76.22 |
+| Triangles | 19,834 | 19,834 |
+| Draw calls in the unshadowed comparison | 55 | 55 |
+
+The texture counter covers the whole desktop test scene. Godot 4.5 ran its Mobile renderer in Vulkan on a desktop GPU at 1440 × 904. The test shows an allocation reduction under these conditions. Android frame rates and thermal stability still require hardware tests. Use only visible props in a level and reuse identical assets when placing repeats.
+
 ## Batch 03 · Village furniture
 
 ![Fifteen village furnishings](Batch03.png)
@@ -75,8 +114,8 @@ The preview scales each object independently for legibility. Dimensions below ar
 
 ## Production notes
 
-- The 40 static models total **16,220 triangles**. Each has one mesh, one material, a UV map and two embedded 512 × 512 textures. Base colour is sRGB. The second map uses green for roughness and blue for metallic. Small surfaces intentionally share UV swatches.
+- The 55 static models total **19,834 triangles**. Each has one mesh, one opaque material and UVs. Blender stores two 512 px textures per prop. GLBs use 128, 256 or 512 px base colour and a 128 px packed roughness and metallic map. Base colour is sRGB. The second map uses green for roughness and blue for metallic. Small surfaces intentionally share UV swatches.
 - Original geometry, illustrated labels and procedurally textured surfaces were created for Nocterra. The lettering is baked into the artwork. No external models, texture packs or font files are included.
-- Godot 4.5 imported all 40 files across three batches in isolation. Checks covered bounds, ground pivots, triangle counts, UVs, material surfaces and texture sizes. Mobile frame pacing, additional LODs, interactions, animation and final art approval remain open.
+- Godot 4.5 imported all 55 mobile exports together in isolation. Checks covered bounds, ground pivots, triangle counts, UVs, material surfaces and texture sizes. Mobile frame pacing, additional LODs, interactions, animation and final art approval remain open.
 - The library is excluded from automatic Godot scanning to prevent duplicate imports. Copy the required GLB into a runtime folder outside this library when integrating it.
 - To revise a prop, edit the individual Blender source, re-export its matching GLB and replace that prop in the master. The copies are independent. Preserve previous collections when adding new batches.
