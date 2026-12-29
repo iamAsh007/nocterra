@@ -2,6 +2,32 @@
 
 Open [ALL_3DASSETS.blend](ALL_3DASSETS.blend) in Blender 5.3 to browse the props at their real sizes in metres. The master contains editable copies arranged for viewing. Each individual source is at the origin with its pivot on the bottom plane. Textures are packed into each file.
 
+## Batch 02 · Ravenmoor interiors
+
+![Fifteen interior props](Batch02.png)
+
+Models are shown at individual scales. The files use real-world dimensions. The mirror has a painted surface and the lamp and candle are unlit. The notes, stencil and book covers are set dressing.
+
+| ID | Prop | Width × depth × height in mm | Triangles | Source | Export |
+| --- | --- | --- | ---: | --- | --- |
+| B063 | Buffet Lamp | 316.0 × 316.0 × 442.0 | 488 | [Blender](blend/B063_Buffet_Lamp.blend) | [GLB](glb/B063_Buffet_Lamp.glb) |
+| B067 | Tea Cup | 130.9 × 100.0 × 78.0 | 472 | [Blender](blend/B067_Tea_Cup.blend) | [GLB](glb/B067_Tea_Cup.glb) |
+| B068 | Enamel Bowl | 202.9 × 206.0 × 69.0 | 464 | [Blender](blend/B068_Enamel_Bowl.blend) | [GLB](glb/B068_Enamel_Bowl.glb) |
+| B091 | Candle Stand | 124.1 × 122.2 × 279.0 | 474 | [Blender](blend/B091_Candle_Stand.blend) | [GLB](glb/B091_Candle_Stand.glb) |
+| B062 | Wall Mirror | 460.0 × 67.0 × 668.2 | 404 | [Blender](blend/B062_Wall_Mirror.blend) | [GLB](glb/B062_Wall_Mirror.glb) |
+| B065 | Milk Crate | 452.0 × 356.0 × 273.0 | 400 | [Blender](blend/B065_Milk_Crate.blend) | [GLB](glb/B065_Milk_Crate.glb) |
+| B072 | Rusty Bucket | 333.8 × 310.0 × 403.0 | 440 | [Blender](blend/B072_Rusty_Bucket.blend) | [GLB](glb/B072_Rusty_Bucket.glb) |
+| B059 | Timber Stool | 352.9 × 362.0 × 446.0 | 460 | [Blender](blend/B059_Timber_Stool.blend) | [GLB](glb/B059_Timber_Stool.glb) |
+| B078 | Waste Bin | 311.0 × 282.0 × 302.0 | 428 | [Blender](blend/B078_Waste_Bin.blend) | [GLB](glb/B078_Waste_Bin.glb) |
+| B085 | Binder Stack | 351.5 × 316.0 × 244.0 | 384 | [Blender](blend/B085_Binder_Stack.blend) | [GLB](glb/B085_Binder_Stack.glb) |
+| B051 | Stacking Chair | 460.5 × 483.2 × 843.0 | 484 | [Blender](blend/B051_Stacking_Chair.blend) | [GLB](glb/B051_Stacking_Chair.glb) |
+| B075 | Linen Pillow | 658.5 × 438.9 × 167.8 | 392 | [Blender](blend/B075_Linen_Pillow.blend) | [GLB](glb/B075_Linen_Pillow.glb) |
+| B076 | Folded Blanket | 597.0 × 464.9 × 248.0 | 484 | [Blender](blend/B076_Folded_Blanket.blend) | [GLB](glb/B076_Folded_Blanket.glb) |
+| B080 | Notice Corkboard | 956.0 × 87.5 × 612.0 | 408 | [Blender](blend/B080_Notice_Corkboard.blend) | [GLB](glb/B080_Notice_Corkboard.glb) |
+| B090 | Hymn Rack | 620.0 × 148.5 × 321.0 | 468 | [Blender](blend/B090_Hymn_Rack.blend) | [GLB](glb/B090_Hymn_Rack.glb) |
+
+Batch 02 totals **6,650 triangles**. All fifteen models imported into Godot 4.5 in isolation. Collision shapes, authored 200 and 80 triangle LODs and mobile profiling are pending.
+
 ## Batch 01 · Field equipment and supplies
 
 ![Ten field props arranged in two rows](Batch01.png)
@@ -23,8 +49,8 @@ The preview scales each object independently for legibility. Dimensions below ar
 
 ## Production notes
 
-- The ten static models total **2,636 triangles**. Each has one mesh, one material, a UV map and two embedded 512 × 512 textures. Base colour is sRGB. The second map uses green for roughness and blue for metallic. Small surfaces intentionally share UV swatches.
+- The 25 static models total **9,286 triangles**. Batch 01 accounts for 2,636. Each has one mesh, one material, a UV map and two embedded 512 × 512 textures. Base colour is sRGB. The second map uses green for roughness and blue for metallic. Small surfaces intentionally share UV swatches.
 - Original geometry, illustrated labels and procedurally textured surfaces were created for Nocterra. The lettering is baked into the artwork. No external models, texture packs or font files are included.
-- Godot 4.5 imported all ten files in isolation. Checks covered bounds, ground pivots, triangle counts, UVs, material surfaces and texture sizes. Mobile frame pacing, additional LODs, interactions, animation and final art approval remain open.
+- Godot 4.5 imported all 25 files across two batches in isolation. Checks covered bounds, ground pivots, triangle counts, UVs, material surfaces and texture sizes. Mobile frame pacing, additional LODs, interactions, animation and final art approval remain open.
 - The library is excluded from automatic Godot scanning to prevent duplicate imports. Copy the required GLB into a runtime folder outside this library when integrating it.
 - To revise a prop, edit the individual Blender source, re-export its matching GLB and replace that prop in the master. The copies are independent. Preserve previous collections when adding new batches.
